@@ -53,6 +53,7 @@ T MIN(T arg0, ARGS... args) {
 
 template <typename T>
 Int_t SIGN(T num) {
+  if (num == 0) return 1;
   return static_cast<Int_t>(ABS(num) / num);
 }
 

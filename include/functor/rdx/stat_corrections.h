@@ -9,6 +9,7 @@
 
 #pragma once
 
+#include <assert.h>
 #include <map>
 
 #include "functor/basic.h"

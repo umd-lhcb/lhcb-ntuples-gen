@@ -102,10 +102,10 @@ Double_t WT_DD_ANG(Bool_t add_flags, vector<IsoTrack> nvtracks) {
   // only considering two least isolated nonvelo tracks to be kaon, vs 3 least iso for run1 DD
   if (nvtracks.size()<1) return 0.0;
   double wpid;
-  if (nvtracks.size()==1) wpid = nvtracks[0].wpid * nvtracks[0].type==3;
-  else {wpid = (nvtracks[0].wpid * nvtracks[0].type==3) + (nvtracks[1].wpid * nvtracks[1].type==3) -
-               (nvtracks[0].wpid * nvtracks[0].type==3)*(nvtracks[1].wpid * nvtracks[1].type==3);}
-  return wpid * add_flags * nvtracks[0].iso_bdt>0.15;
+  if (nvtracks.size()==1) wpid = nvtracks[0].wpid * (nvtracks[0].type==3);
+  else {wpid = (nvtracks[0].wpid * (nvtracks[0].type==3)) + (nvtracks[1].wpid * (nvtracks[1].type==3)) -
+               (nvtracks[0].wpid * (nvtracks[0].type==3))*(nvtracks[1].wpid * (nvtracks[1].type==3));}
+  return wpid * add_flags * (nvtracks[0].iso_bdt>0.15);
 }
 
 // clang-format off
